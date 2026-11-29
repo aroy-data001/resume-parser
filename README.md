@@ -2,7 +2,7 @@
 
 A Python-based application that uses a large language model (LLM) to
 extract structured information from resumes and evaluate candidates
-against a dynamically supplied job description.
+against a dynamically supplied job description
 
 The project focuses on practical LLM application development: document
 text extraction, prompt-based information extraction, structured outputs
