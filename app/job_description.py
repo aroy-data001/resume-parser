@@ -21,11 +21,6 @@ class JobD(BaseModel):
 
 job_schema = JobD.model_json_schema()
 
-response_format = {
-    "type": "json_object"
-}
-
-
 def parse_job_description(job_description: str) -> JobD:
     """Extract structured information from a dynamic job description."""
 
@@ -72,7 +67,7 @@ def parse_job_description(job_description: str) -> JobD:
     response = client.chat.completions.create(
         model=model,
         messages=messages,
-        response_format=response_format
+        response_format={"type": "json_object"}
     )
 
     answer = response.choices[0].message.content
