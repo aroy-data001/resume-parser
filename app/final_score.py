@@ -1,5 +1,6 @@
 from app.client import client, model
 from app.resume_structure import MatchScore
+from groq.types.chat import ChatCompletionUserMessageParam
 import json
 
 def final_score1(job_parsed, parsed_resume):
@@ -30,18 +31,21 @@ def final_score1(job_parsed, parsed_resume):
 
     Keep the response concise and easy to read.
         """
-    message = {
+    message: ChatCompletionUserMessageParam = {
         "role": "user",
         "content": prompt
     }
-    messages = [message]
-    response_format = {
-        "type": "json_object"
-    }
+    messages: list[ChatCompletionUserMessageParam] = [message]
+    response = client.chat.completions.create(
+        model=model,
+        messages=messages,
+        response_format={"type": "json_object"},
+    )
 
-    response = client.chat.completions.create(model=model, messages=messages, response_format=response_format)
-
-    raw_data = json.loads(response.choices[0].message.content)
+    content = response.choices[0].message.content
+    if content is None:
+        raise ValueError("The model returned an empty response")
+    raw_data = json.loads(content)
 
     score = MatchScore(**raw_data)
 
